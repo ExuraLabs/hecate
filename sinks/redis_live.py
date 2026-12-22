@@ -31,7 +31,7 @@ from contextlib import suppress
 from dataclasses import dataclass
 from typing import Any
 
-import orjson
+import meteorjson as json
 from ogmios import Block, Point, Tip
 
 from config import settings
@@ -664,7 +664,7 @@ class RedisLiveSink:
         anchors = []
         for group, value in raw.items():
             try:
-                fields = orjson.loads(value)
+                fields = json.loads(value)
                 entry_id = fields["entry_id"]
                 anchors.append(
                     ConsumerAnchor(
@@ -677,7 +677,7 @@ class RedisLiveSink:
                         updated_at=float(fields["updated_at"]),
                     )
                 )
-            except (orjson.JSONDecodeError, KeyError, TypeError, ValueError) as exc:
+            except (json.JSONDecodeError, KeyError, TypeError, ValueError) as exc:
                 raise ValueError(
                     f"consumer {group} registered an unreadable anchor in "
                     f"{self.keys.consumers}: {value!r} ({exc})"
@@ -760,7 +760,7 @@ class RedisLiveSink:
                     block.ancestor,
                     tip.slot,
                     _tip_height(tip),
-                    orjson.dumps(prepare_block(block)),
+                    json.dumps(prepare_block(block)),
                 ]
             result = await self._scripts["publish"](
                 keys=[

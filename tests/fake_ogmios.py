@@ -20,7 +20,7 @@ import hashlib
 from dataclasses import dataclass, field
 from typing import Any
 
-import orjson
+import meteorjson as json
 import ogmios.response_handler as rh
 from ogmios import Block, Point, Tip
 from websockets.asyncio.server import Server, ServerConnection, serve
@@ -195,11 +195,11 @@ class FakeOgmios:
         responder = asyncio.create_task(self._respond(connection, session, pending))
         try:
             async for message in connection:
-                request = orjson.loads(message)
+                request = json.loads(message)
                 method = request["method"]
                 if method == "findIntersection":
                     reply = self._find_intersection(session, request)
-                    await connection.send(orjson.dumps(reply).decode())
+                    await connection.send(json.dumps(reply).decode())
                 elif method == "nextBlock":
                     await pending.put(request.get("id"))
                 else:
@@ -254,7 +254,7 @@ class FakeOgmios:
                 "id": request_id,
             }
             try:
-                await connection.send(orjson.dumps(reply).decode())
+                await connection.send(json.dumps(reply).decode())
             except ConnectionClosed:
                 return
 

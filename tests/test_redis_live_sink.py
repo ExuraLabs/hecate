@@ -14,7 +14,7 @@ from dataclasses import replace
 from collections.abc import Callable, Coroutine
 from typing import TYPE_CHECKING, Any, cast
 
-import orjson
+import meteorjson as json
 import pytest
 from ogmios import Tip
 
@@ -96,7 +96,7 @@ def register(
     conn.hset(
         CONSUMERS,
         group,
-        orjson.dumps(
+        json.dumps(
             {
                 "slot": block.slot,
                 "hash": block.hash,
@@ -236,7 +236,7 @@ def test_a_block_entry_carries_the_contract_fields(conn: redis.Redis) -> None:
         str(CHAIN[1].slot),
         str(CHAIN[1].height),
     )
-    payload = orjson.loads(first["data"])
+    payload = json.loads(first["data"])
     assert isinstance(payload, dict), "one block per entry, not a batch"
     assert (payload["hash"], payload["slot"]) == (CHAIN[0].hash, CHAIN[0].slot)
     assert "datums" not in payload["transactions"][0]

@@ -49,7 +49,7 @@ below are stored as Redis bulk strings (bytes); decode as UTF-8.
 ``hecate:history:epoch:{N}:meta`` (HSET, per-epoch, written at completion
                                    except bytes_total which accumulates
                                    per batch during XADD)
-    bytes_total                 int   sum of XADD payload bytes (orjson
+    bytes_total                 int   sum of XADD payload bytes (JSON
                                       of the batch list). Proxy for
                                       "how heavy was this epoch".
     first_xadd_ts_ms            int   millisecond prefix of the epoch

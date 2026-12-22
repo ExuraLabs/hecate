@@ -4,13 +4,20 @@ version = "0.1.0"
 description = "Data relay service between Ogmios and downstream consumers"
 requires-python = ">=3.12"
 dependencies = [
+    # Trail of Bits' fork of orjson with the same API: every orjson release through
+    # 3.13.0 can write out of bounds in dumps (CVE-2026-120506) and swap keys in
+    # loads (CVE-2026-111182). They maintain it until 2027-05-31.
+    "meteorjson>=3.13,<4",
     "ogmios>=1.4.2",
-    "orjson>=3.10.18",
     "python-dotenv>=1.0.0",
     "requests>=2.32.3",
     "rich>=14.0.0",
     "typer>=0.19.2",
 ]
+
+[tool.uv]
+# ogmios declares orjson but never imports it.
+exclude-dependencies = ["orjson"]
 
 [dependency-groups]
 dev = [

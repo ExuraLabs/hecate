@@ -22,7 +22,7 @@ from contextlib import asynccontextmanager, contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import TYPE_CHECKING, Any, cast
 
-import orjson
+import meteorjson as json
 import pytest
 from ogmios import Point
 
@@ -402,7 +402,7 @@ def register(
     conn.hset(
         CONSUMERS,
         group,
-        orjson.dumps(
+        json.dumps(
             {
                 "slot": block.slot,
                 "hash": block.hash,
@@ -489,7 +489,7 @@ def fake_kupo(answer: dict[str, Any] | None) -> Iterator[tuple[str, list[str]]]:
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self) -> None:
             requested.append(self.path)
-            body = orjson.dumps(answer)
+            body = json.dumps(answer)
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
             self.send_header("Content-Length", str(len(body)))

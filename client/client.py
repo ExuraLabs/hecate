@@ -3,7 +3,7 @@ from __future__ import annotations
 import logging
 from typing import Any, AsyncIterator
 
-import orjson as json
+import meteorjson as json
 from ogmios import Block, Point
 from ogmios.client import Client as OgmiosClient
 from ogmios.model.ogmios_model import Jsonrpc

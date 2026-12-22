@@ -6,7 +6,7 @@ from contextlib import asynccontextmanager, suppress
 from enum import Enum, auto
 from typing import Any
 
-import orjson as json
+import meteorjson as json
 from ogmios import Block
 
 from config import settings

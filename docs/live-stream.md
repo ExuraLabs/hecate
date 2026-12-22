@@ -32,7 +32,7 @@ A **block** entry:
 |`slot`, `hash`, `height`|The block's, decimal and hex|
 |`ancestor`|Hash of the previous block, from the block header|
 |`tip_slot`, `tip_height`|The node's tip as of the reply that delivered this block. `tip_height` is empty where the node reports none (dolos reports 0)|
-|`data`|`orjson.dumps(prepare_block(block))`: **one** block dict, in the backfill's wire format — not a list, unlike the per-epoch streams|
+|`data`|`prepare_block(block)` as JSON: **one** block dict, in the backfill's wire format — not a list, unlike the per-epoch streams|
 
 A **rollback** entry:
 
